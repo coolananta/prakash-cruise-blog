@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import {publishedPosts,byCategory} from '../../lib/posts';
+const posts=await publishedPosts();
+const topics=byCategory(posts);
+---
+<Base title="Travel stories" description="Explore cruise planning, ocean voyages and destination guides from The Sea Journal." noindex={!posts.length}>
+  <section class="wrap listing-intro"><p class="eyebrow">The journal</p><h1>Stories from <em>the sea.</em></h1><p>Travel articles, cruise guides and thoughtful notes for your next journey.</p>{topics.length>1&&<nav class="tags" aria-label="Topics">{topics.map(t=><a class="topic-link" href={"/topics/"+t.slug+"/"}>{t.name}</a>)}</nav>}</section>
+  <section class="wrap section listing">{posts.length?<div class="article-grid">{posts.map(post=><PostCard post={post}/>)}</div>:<p>No published stories yet.</p>}</section>
+</Base>

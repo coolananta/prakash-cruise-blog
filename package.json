@@ -1,0 +1,32 @@
+{
+  "name": "prakash-cruise-blog",
+  "version": "1.0.0",
+  "description": "Static cruise and travel journal for prakashkumarsah.com.np",
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build && node scripts/prune-sitemap.mjs && pagefind --site dist && node scripts/audit.mjs",
+    "preview": "astro preview",
+    "new-post": "node scripts/new-post.mjs",
+    "audit": "node scripts/audit.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "@astrojs/mdx": "8.2.0",
+    "@astrojs/rss": "4.0.20",
+    "@astrojs/sitemap": "3.7.8",
+    "astro": "7.5.2",
+    "pagefind": "1.6.0",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "typescript": "6.0.3"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  }
+}

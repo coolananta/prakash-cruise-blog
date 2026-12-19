@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import {byCategory,publishedPosts,type Post} from '../../lib/posts';
+export async function getStaticPaths(){return byCategory(await publishedPosts()).map(topic=>({params:{slug:topic.slug},props:{topic}}));}
+const {topic}=Astro.props as {topic:{name:string,slug:string,posts:Post[]}};
+---
+<Base title={topic.name} description={'Read '+topic.name.toLowerCase()+' articles from The Sea Journal.'} noindex={topic.posts.filter(p=>!p.data.sample).length<2}>
+<section class="wrap listing-intro"><a class="text-link" href="/blog/">‹ All stories</a><p class="eyebrow">Browse the journal</p><h1>{topic.name}</h1><p>{topic.posts.length} {topic.posts.length===1?'article':'articles'} in this topic.</p></section>
+<section class="wrap section"><div class="article-grid">{topic.posts.map(post=><PostCard post={post}/>)}</div></section></Base>

@@ -1,0 +1,11 @@
+---
+import {site} from '../lib/site';
+---
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div><a class="footer-brand" href="/">{site.name}<span>✦</span></a><p>Ocean journeys, slow discoveries and stories from shore.</p></div>
+    <div><p class="footer-label">Explore</p><a href="/blog/">Journal</a><a href="/guides/">Cruise guides</a><a href="/destinations/">Destinations</a></div>
+    <div><p class="footer-label">About</p><a href="/about/">The author</a><a href="/contact/">Contact</a><a href="/rss.xml">RSS feed</a></div>
+  </div>
+  <div class="wrap footer-bottom"><span>© {new Date().getUTCFullYear()} {site.author}</span><span>Made for curious travellers.</span></div>
+</footer>

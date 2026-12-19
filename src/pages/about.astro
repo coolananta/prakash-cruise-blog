@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import {site} from '../lib/site';
+---
+<Base title="About" description="About Prakash Kumar Sah and The Sea Journal, a personal cruise and travel blog." schema={{'@context':'https://schema.org','@type':'Person',name:site.author,url:site.url+'/about/'}}>
+<section class="wrap listing-intro"><p class="eyebrow">About the journal</p><h1>Travel with <em>curiosity.</em></h1></section>
+<section class="wrap about-grid"><div class="author-mark" aria-hidden="true">PS<span>✦</span></div><div class="prose"><h2>{site.author}</h2><p>The Sea Journal is a personal space for travel writing, cruise experiences and practical guides. Its purpose is simple: to share useful observations and the joy of exploring the world by sea.</p><p>As the journal grows, it will become a collection of destination stories, photographs and advice for future travellers.</p><a class="btn" href="/blog/">Read the journal ›</a></div></section>
+</Base>

@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import ResponsiveImage from '../../components/ResponsiveImage.astro';
+import PostCard from '../../components/PostCard.astro';
+import {render} from 'astro:content';
+import {getImage} from 'astro:assets';
+import {publishedPosts,postPath,readingTime,type Post} from '../../lib/posts';
+import {site,formatDate,slugify} from '../../lib/site';
+export async function getStaticPaths(){return (await publishedPosts()).map(post=>({params:{slug:post.id},props:{post}}));}
+const {post}=Astro.props as {post:Post};
+const {Content,headings}=await render(post);
+const d=post.data;
+const social=await getImage({src:d.cover,width:Math.min(1200,d.cover.width),format:'webp',quality:78});
+const url=new URL(postPath(post),site.url).href;
+const related=(await publishedPosts()).filter(p=>p.id!==post.id).sort((a,b)=>Number(b.data.destination===d.destination)-Number(a.data.destination===d.destination)).slice(0,3);
+const schema=[{'@context':'https://schema.org','@type':'BlogPosting',headline:d.title,description:d.description,datePublished:d.pubDate.toISOString(),dateModified:(d.updatedDate||d.pubDate).toISOString(),author:{'@type':'Person',name:d.author,url:site.url+'/about/'},image:new URL(social.src,site.url).href,mainEntityOfPage:url},{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:site.url},{'@type':'ListItem',position:2,name:'Journal',item:site.url+'/blog/'},{'@type':'ListItem',position:3,name:d.title,item:url}]}];
+---
+<Base title={d.title} description={d.description} image={social.src} type="article" schema={schema} noindex={d.sample}>
+  <article data-pagefind-body>
+    <header class="wrap article-head">
+      <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog/">Journal</a><span>/</span><a href={"/topics/"+slugify(d.category)+"/"}>{d.category}</a></nav>
+      <p class="eyebrow">{d.category} {d.destination && <>· <a href={'/destinations/'+slugify(d.destination)+'/'}>{d.destination}</a></>}</p>
+      <h1>{d.title}</h1><p class="article-deck">{d.description}</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">PS</span><div><strong>{d.author}</strong><span>{formatDate(d.pubDate)} · {readingTime(post)} min read</span></div>{d.sample&&<span class="sample-tag">Sample guide</span>}</div>
+    </header>
+    <figure class="wrap article-hero"><ResponsiveImage src={d.cover} alt={d.coverAlt} priority maxWidth={1440} sizes="(max-width: 760px) 94vw, 1100px"/>{d.coverCredit&&<figcaption>{d.coverCredit}</figcaption>}</figure>
+    <div class="wrap reading-grid">
+      {headings.filter(h=>h.depth===2).length>2&&<aside class="toc"><p class="eyebrow">In this article</p>{headings.filter(h=>h.depth===2).map(h=><a href={'#'+h.slug}>{h.text}</a>)}</aside>}
+      <div class="prose">
+        {d.sample&&<div class="note"><strong>Editor’s note:</strong> This example is a general planning article, not a firsthand travel account. The images are generated illustrations. Verify details with your cruise operator before travelling.</div>}
+        <Content/>
+        {d.updatedDate&&<p class="muted">Updated {formatDate(d.updatedDate)}</p>}
+        {d.tags.length>0&&<div class="tags">{d.tags.map(tag=><span>{tag}</span>)}</div>}
+        <div class="author-panel"><span class="avatar large" aria-hidden="true">PS</span><div><p class="eyebrow">About the author</p><h3>{d.author}</h3><p>The Sea Journal is a personal home for cruise and travel writing.</p><a class="text-link" href="/about/">About the journal ›</a></div></div>
+      </div>
+    </div>
+  </article>
+  {related.length>0&&<section class="wrap section"><div class="section-head"><h2>Keep exploring</h2></div><div class="article-grid">{related.map(p=><PostCard post={p} heading="h3"/>)}</div></section>}
+</Base>

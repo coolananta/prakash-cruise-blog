@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Search" description="Search The Sea Journal." noindex>
+<section class="wrap listing-intro"><p class="eyebrow">Discover</p><h1>Find a <em>story.</em></h1><p>Search published articles, cruise tips and destinations.</p></section>
+<section class="wrap search-wrap"><div id="search"></div><noscript><p>Search requires JavaScript. You can still browse <a href="/blog/">all articles</a>.</p></noscript><p id="search-fallback" hidden>Search is available after a production build. <a href="/blog/">Browse articles</a> meanwhile.</p></section>
+<script is:inline>window.addEventListener('DOMContentLoaded',async()=>{try{const css=document.createElement('link');css.rel='stylesheet';css.href='/pagefind/pagefind-ui.css';document.head.append(css);await new Promise((resolve,reject)=>{const js=document.createElement('script');js.src='/pagefind/pagefind-ui.js';js.onload=resolve;js.onerror=reject;document.head.append(js)});new PagefindUI({element:'#search',showSubResults:true,showImages:false,resetStyles:true});}catch{document.getElementById('search-fallback').hidden=false;}});</script>
+</Base>

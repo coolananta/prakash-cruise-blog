@@ -1,0 +1,16 @@
+---
+import type { Post } from '../lib/posts';
+import { postPath, readingTime } from '../lib/posts';
+import ResponsiveImage from './ResponsiveImage.astro';
+const {post,wide=false,heading="h2"}=Astro.props as {post:Post;wide?:boolean;heading?:"h2"|"h3"};
+const Heading=heading;
+---
+<article class="post-card">
+  <a href={postPath(post)} class="card-img"><ResponsiveImage src={post.data.cover} alt={post.data.coverAlt} maxWidth={1024} sizes={wide?"(max-width: 560px) 94vw, (max-width: 1000px) 48vw, 470px":"(max-width: 560px) 94vw, (max-width: 1000px) 48vw, 360px"}/></a>
+  <div class="card-body">
+    <p class="eyebrow">{post.data.category} <span>·</span> {readingTime(post)} min read</p>
+    <Heading><a href={postPath(post)}>{post.data.title}</a></Heading>
+    <p>{post.data.description}</p>
+    <a class="text-link" href={postPath(post)}>Read the story <span aria-hidden="true">›</span></a>
+  </div>
+</article>

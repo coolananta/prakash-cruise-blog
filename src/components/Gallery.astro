@@ -1,0 +1,7 @@
+---
+import ResponsiveImage from './ResponsiveImage.astro';
+import type {ImageMetadata} from 'astro';
+interface Props{images:{src:ImageMetadata;alt:string;caption?:string;credit?:string}[]}
+const {images}=Astro.props;
+---
+<div class="gallery">{images.map(image=><figure><ResponsiveImage src={image.src} alt={image.alt} maxWidth={1024} sizes="(max-width: 560px) 94vw, 365px"/>{(image.caption||image.credit)&&<figcaption>{image.caption}{image.caption&&image.credit?' · ':''}{image.credit}</figcaption>}</figure>)}</div>

@@ -1,0 +1,6 @@
+---
+import Base from '../layouts/Base.astro';
+import {site} from '../lib/site';
+---
+<Base title="Contact" description="Contact details for The Sea Journal." noindex={!site.contactEmail}>
+<section class="wrap listing-intro"><p class="eyebrow">Get in touch</p><h1>Say <em>hello.</em></h1>{site.contactEmail?<p>For questions, travel suggestions or collaborations, write to <a href={'mailto:'+site.contactEmail}>{site.contactEmail}</a>.</p>:<p>Contact details will be added when the journal launches.</p>}<a class="btn" href="/blog/">Return to the journal ›</a></section></Base>

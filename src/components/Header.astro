@@ -1,0 +1,18 @@
+---
+import { site } from '../lib/site';
+const path = Astro.url.pathname;
+const links = [{name:'Journal',href:'/blog/'},{name:'Cruise guides',href:'/guides/'},{name:'Destinations',href:'/destinations/'},{name:'About',href:'/about/'}];
+---
+<header class="topbar">
+  <div class="wrap nav-wrap">
+    <a href="/" class="brand">
+      <span class="brand-icon" aria-hidden="true">✦</span>
+      <span>{site.name}<span class="brand-sub">BY {site.author.toUpperCase()}</span></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      {links.map(l=><a href={l.href} aria-current={path.startsWith(l.href)?'page':undefined}>{l.name}</a>)}
+    </nav>
+    <a class="nav-search" href="/search/" aria-label="Search stories"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></a>
+    <details class="mobile-nav"><summary aria-label="Open menu">Menu <span class="menu-mark" aria-hidden="true"></span></summary><nav aria-label="Mobile navigation">{links.map(l=><a href={l.href}>{l.name}</a>)}</nav></details>
+  </div>
+</header>

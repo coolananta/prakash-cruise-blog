@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import {publishedPosts} from '../../lib/posts';
+const posts=(await publishedPosts()).filter(p=>p.data.category.toLowerCase().includes('guide'));
+---
+<Base title="Cruise guides" description="Practical cruise planning guides: prepare for your voyage, choose your cabin and plan your days in port." noindex={posts.filter(p=>!p.data.sample).length<2}>
+<section class="wrap listing-intro"><p class="eyebrow">Travel well</p><h1>Plan your <em>voyage.</em></h1><p>Practical advice for preparing for a cruise, from choosing a ship to making the most of a port day.</p></section>
+<section class="wrap section"><div class="article-grid">{posts.map(post=><PostCard post={post}/>)}</div>{posts.length===0&&<p>Cruise guides are coming soon.</p>}</section>
+</Base>

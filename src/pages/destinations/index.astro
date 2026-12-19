@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import ResponsiveImage from '../../components/ResponsiveImage.astro';
+import {publishedPosts,byDestination} from '../../lib/posts';
+const destinations=byDestination(await publishedPosts());
+---
+<Base title="Destinations" description="Discover destinations and ports of call covered by The Sea Journal." noindex={!destinations.some(d=>d.posts.some(p=>!p.data.sample))}>
+<section class="wrap listing-intro"><p class="eyebrow">Explore the map through stories</p><h1>Places to <em>discover.</em></h1><p>Follow the journal by destination, from coastal towns to days at sea.</p></section>
+<section class="wrap section"><div class="article-grid">{destinations.map(d=><article class="post-card"><a class="card-img" href={'/destinations/'+d.slug+'/'}><ResponsiveImage src={d.posts[0].data.cover} alt={d.posts[0].data.coverAlt} maxWidth={1024}/></a><div class="card-body"><p class="eyebrow">{d.posts.length} {d.posts.length===1?'article':'articles'}</p><h2><a href={'/destinations/'+d.slug+'/'}>{d.name}</a></h2><a class="text-link" href={'/destinations/'+d.slug+'/'}>Explore destination ›</a></div></article>)}</div>{destinations.length===0&&<p>New destination guides are coming soon.</p>}</section></Base>
